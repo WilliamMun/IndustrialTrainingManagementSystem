@@ -1,0 +1,12 @@
+#BlueJ class context
+#Thu Dec 31 01:38:04 MYT 2026
+comment0.target=ApplyPlacementScreen
+comment0.text=\n Boundary Class- View selected opportunity screen and apply the opportunity\n @author Mun William\n @version 301226\n
+comment1.params=studentId opportunityId op pl
+comment1.target=ApplyPlacementScreen(java.lang.String, java.lang.String, OpportunityController, PlacementController)
+comment1.text=\n Constructor for objects of class ApplyPlacementScreen\n
+comment2.target=void displayOpportunityDetails()
+comment2.text=\n Display Opportunity Details Method\n
+comment3.target=void handleApplyPlacement()
+comment3.text=\n Apply Placement \n
+numComments=4
