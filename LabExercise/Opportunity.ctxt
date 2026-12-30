@@ -1,0 +1,27 @@
+#BlueJ class context
+#Thu Dec 31 02:58:53 MYT 2026
+comment0.target=Opportunity
+comment0.text=\n Entity Class- Opportunity\n @author Mun William\n @version 311226\n
+comment1.params=opportunityId companyId position capacity approvedCount createdBy
+comment1.target=Opportunity(java.lang.String, java.lang.String, java.lang.String, int, int, java.lang.String)
+comment1.text=\n Constructor for objects of class Opportunity\n
+comment10.target=int getApprovedCount()
+comment11.target=void incrementApprovedCount()
+comment12.target=void decrementApprovedCount()
+comment13.target=java.lang.String getCreatedBy()
+comment14.target=boolean isDeleted()
+comment15.params=deleted
+comment15.target=void setDeleted(boolean)
+comment2.target=java.lang.String getOpportunityId()
+comment3.params=opportunityId
+comment3.target=void setOpportunityId(java.lang.String)
+comment4.target=java.lang.String getCompanyId()
+comment5.params=companyId
+comment5.target=void setCompanyId(java.lang.String)
+comment6.target=java.lang.String getPosition()
+comment7.params=position
+comment7.target=void setPosition(java.lang.String)
+comment8.target=int getCapacity()
+comment9.params=capacity
+comment9.target=void setCapacity(int)
+numComments=16

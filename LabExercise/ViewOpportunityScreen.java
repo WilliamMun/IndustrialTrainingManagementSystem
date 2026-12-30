@@ -1,10 +1,6 @@
 import javax.swing.*;
 import javax.swing.table.*;
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.awt.Color;
-import java.awt.FontMetrics;
-import java.awt.Graphics;
+import java.awt.*;
 import java.util.List;
 /**
  * Boundary Class- View available opportunities list screen 
@@ -27,7 +23,7 @@ public class ViewOpportunityScreen extends JFrame
      * @param  op OpportunityController instance
      * @throws IllegalArgumentException 
      */
-    public ViewOpportunityScreen(String studentId, OpportunityController op, PlacementControler pl)
+    public ViewOpportunityScreen(String studentId, OpportunityController op, PlacementController pl)
     {
         // Argument null check
         if(studentId == null || studentId.trim().isEmpty()){
@@ -53,7 +49,24 @@ public class ViewOpportunityScreen extends JFrame
         
                 // Setup Top Panel and respective action listener 
                 JPanel topPanel = new JPanel();
-                searchField = new JTextField(20);
+                searchField = new JTextField(30){
+                    @Override
+                    protected void paintComponent(Graphics g) {
+                        super.paintComponent(g);
+                        if (getText().isEmpty()) {
+                            String placeholder = "Search by company name, or position";
+                            
+                            Insets insets = getInsets();
+                            FontMetrics fm = g.getFontMetrics();
+                            int x = insets.left;
+                            int y = insets.top + (getHeight() - insets.top - insets.bottom - fm.getHeight()) / 2 + fm.getAscent();
+                            Color oldColor = g.getColor();
+                            g.setColor(Color.GRAY);
+                            g.drawString(placeholder, x, y);
+                            g.setColor(oldColor);
+                        }
+                    }
+                };
                 JButton searchButton = new JButton("Search");
                 searchButton.addActionListener(e -> handleSearchOpportunities());
                 JButton showAllButton = new JButton("Show All");
