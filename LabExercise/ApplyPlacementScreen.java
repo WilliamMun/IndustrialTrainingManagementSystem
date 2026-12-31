@@ -98,12 +98,12 @@ public class ApplyPlacementScreen extends JFrame
     public void displayOpportunityDetails()
     {
         // Get the Opportunity instance selected by user
-        Opportunity opp = opportunityController.getOpportunityById(opportunityID);
+        Opportunity opp = oppControl.getOpportunityById(opportunityId);
         
         // Error handling 
         if (opp == null) {
-            idValueLabel.setText(opportunityID);
-            companyValueLabel.setText("Not Found");
+            idValueLabel.setText(opportunityId);
+            companyNameValueLabel.setText("Not Found");
             positionValueLabel.setText("N/A");
             capacityValueLabel.setText("0");
             remainingValueLabel.setText("0");

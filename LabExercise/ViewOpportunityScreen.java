@@ -146,7 +146,7 @@ public class ViewOpportunityScreen extends JFrame
      */
     public void openOpportunityDetails(String opportunityId)
     {
-        ApplyOpportunityScreen applyScreen = new ApplyOpportunityScreen(studentId, opportunityId, oppControl, placeControl);
+        ApplyPlacementScreen applyScreen = new ApplyPlacementScreen(studentId, opportunityId, oppControl, placeControl);
         applyScreen.displayOpportunityDetails();
         applyScreen.setVisible(true);
     }
@@ -174,7 +174,7 @@ public class ViewOpportunityScreen extends JFrame
             if(opp == null) { continue; }
             int remaining = oppControl.getRemainingSlots(opp.getOpportunityId());
             String status = remaining > 0 ? "Open" : "Closed";
-            tableModel.addRow(new Object[]{opp.getOpportunityId(), opp.getCompanyName(), opp.getPosition(), opp.getCapacity(), remaining, status, "View"});
+            tableModel.addRow(new Object[]{opp.getOpportunityId(), oppControl.getCompanyName(opp.getOpportunityId()), opp.getPosition(), opp.getCapacity(), remaining, status, "View"});
         }
     }
     

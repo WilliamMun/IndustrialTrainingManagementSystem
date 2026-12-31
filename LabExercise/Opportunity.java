@@ -33,61 +33,116 @@ public class Opportunity
         this.isDeleted = false; 
     }
 
-    // TO-DO: getOpportunities() - about isDeleted, companyName retrieval + Company class
+    /**
+     * Getter method for opportunityId
+     *
+     * @return   opportunity ID
+     */
     public String getOpportunityId() 
     {
         return opportunityId;
     }
 
-    public void setOpportunityId(String opportunityId) 
-    {
-        this.opportunityId = opportunityId;
-    }
-
+    /**
+     * Getter method for companyId
+     *
+     * @return   company ID
+     */
     public String getCompanyId() {
         return companyId;
     }
 
+    /**
+     * Setter method for companyId
+     *
+     * @param   companyId  New company ID to pass in
+     */
     public void setCompanyId(String companyId) {
         this.companyId = companyId;
     }
 
+    /**
+     * Getter method for position
+     * 
+     * @return   position  
+     */
     public String getPosition() {
         return position;
     }
-
+    
+    /**
+     * Setter method for position
+     * 
+     * @param  position  New position to pass in
+     */
     public void setPosition(String position) {
         this.position = position;
     }
 
+    /**
+     * Getter method for capacity 
+     * 
+     * @return   capacity 
+     */
     public int getCapacity() {
         return capacity;
     }
-
+    
+    /**
+     * Setter method for capacity 
+     * 
+     * @param   capacity  new capacity to pass in
+     */
     public void setCapacity(int capacity) {
         this.capacity = capacity;
     }
-
+    
+    /**
+     * Getter method for approvedCount 
+     * 
+     * @return  approvedCount 
+     */
     public int getApprovedCount() {
         return approvedCount;
     }
-
+    
+    /**
+     * Increment the approvedCount by 1
+     */
     public void incrementApprovedCount() {
         this.approvedCount += 1;
     }
     
+    /**
+     * Decrement the approvedCount by 1
+     */
     public void decrementApprovedCount() {
         this.approvedCount -= 1;
     }
-
+    
+    /**
+     * Getter method for createdBy 
+     * 
+     * @return  createdBy
+     */
     public String getCreatedBy() {
         return createdBy;
     }  
     
+    /** 
+     * Getter method for isDeleted 
+     * 
+     * @return   isDeleted
+     */
     public boolean isDeleted() {
         return isDeleted;
     }
-
+    
+    /**
+     * Setter method for isDeleted
+     * 
+     * @param  deleted   New boolean to pass in
+     */
     public void setDeleted(boolean deleted) {
         this.isDeleted = deleted;
     }

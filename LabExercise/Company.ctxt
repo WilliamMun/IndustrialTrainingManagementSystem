@@ -1,0 +1,18 @@
+#BlueJ class context
+#Thu Dec 31 11:46:14 MYT 2026
+comment0.target=Company
+comment0.text=\n Entity Class- Company\n @author Mun William\n @version 311226\n
+comment1.params=companyId companyName
+comment1.target=Company(java.lang.String, java.lang.String)
+comment1.text=\n Constructor for objects of class Company\n
+comment2.target=java.lang.String getCompanyId()
+comment2.text=\n Getter method for companyId\n\n @return    companyId\n
+comment3.params=companyId
+comment3.target=void setCompanyId(java.lang.String)
+comment3.text=\n Setter method for companyId\n \n @param   companyId   New companyId to pass in \n
+comment4.target=java.lang.String getCompanyName()
+comment4.text=\n Getter method for companyName \n \n @return   companyName \n
+comment5.params=companyName
+comment5.target=void setCompanyName(java.lang.String)
+comment5.text=\ \n Setter method for companyName \n \n @param   companyName   New companyName to pass in \n
+numComments=6

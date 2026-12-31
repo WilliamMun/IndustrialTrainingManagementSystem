@@ -2,6 +2,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.lang.String;
 /**
  * Control Class- Coordinates action related to opportunity
  * @author Mun William
@@ -11,14 +12,21 @@ public class OpportunityController
 {
     // instance variables 
     private OpportunityRepository opportunityRepo;
+    private CompanyRepository companyRepo;
 
     /**
      * Constructor for objects of class OpportunityController
      */
-    public OpportunityController(OpportunityRepository op)
+    public OpportunityController(OpportunityRepository op, CompanyRepository comp)
     {
+        // Argument null checking 
+        if(op == null || comp == null){
+            throw new IllegalArgumentException("Invalid repository pointing.");
+        }
+        
         // initialise instance variables
         this.opportunityRepo = op;
+        this.companyRepo = comp;
     }
 
     /**
@@ -28,14 +36,14 @@ public class OpportunityController
      */
     public List<Opportunity> getAllOpportunities()
     {
-        opportunityRepo.getOpportunities(); 
+        return opportunityRepo.getActiveOpportunities(); 
     }
     
     /**
      * Filter the opportunities list by keyword 
      */
     public List<Opportunity> filterOpportunities(String keyword){
-        List<Opportunity> all = opportunityRepo.getOpportunities();
+        List<Opportunity> all = opportunityRepo.getActiveOpportunities();
         
         // Argument null check
         if (isBlank(keyword)) {
@@ -53,7 +61,7 @@ public class OpportunityController
                 continue;
             }
             
-            String company = safeLower(opp.getCompanyName());
+            String company = safeLower(getCompanyName(opp.getOpportunityId()));
             String position = safeLower(opp.getPosition());
             
             if (company.contains(filter) || position.contains(filter)) {
@@ -61,6 +69,19 @@ public class OpportunityController
             }
         }
         return Collections.unmodifiableList(matched);
+    }
+    
+    /**
+     * Get companyName who created/owned the opportunity 
+     * 
+     * @param   opportunityId   Opportunity to be found its company 
+     */
+    public String getCompanyName(String opportunityId)
+    {
+        Opportunity opp = opportunityRepo.findOpportunityById(opportunityId);
+        Company comp = companyRepo.findCompanyById(opp.getCompanyId());
+        
+        return comp.getCompanyName();
     }
     
     /**
@@ -77,11 +98,29 @@ public class OpportunityController
     }
     
     /**
+     * Get Opportunity object by its id
+     * 
+     * @param   opportunityId   OpportunityId to be found its object
+     * @return  Opportunity 
+     */
+    public Opportunity getOpportunityById(String opportunityId)
+    {
+        return opportunityRepo.findOpportunityById(opportunityId);
+    }
+    
+    /**
      * Private Helper Function- Check whether argument is blank 
      * 
      * @param   value  String to be checked
      */
     private boolean isBlank(String value){
         return value == null || value.trim().isEmpty();
+    }
+    
+    /**
+     * Private Helper Functin- Convert the string to all lowercase with conditional checking
+     */
+    private String safeLower(String text) {
+        return text == null ? "" : text.toLowerCase(Locale.ROOT);
     }
 }

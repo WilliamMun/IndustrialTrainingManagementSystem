@@ -34,11 +34,19 @@ public class OpportunityRepository
     /**
      * Getter method of opportunities
      *
-     * @return    An unmodifiable list of opportunities
+     * @return    An unmodifiable list of opportunities which are active
      */
-    public List<Opportunity> getOpportunities()
+    public List<Opportunity> getActiveOpportunities()
     {
-        return Collections.unmodifiableList(new ArrayList<>(opportunities));
+        List<Opportunity> activeOpportunities = new ArrayList<>();
+        
+        for (Opportunity opp : opportunities) {
+            if (opp != null && !opp.isDeleted()) {
+                activeOpportunities.add(opp);
+            }
+        }
+        
+        return Collections.unmodifiableList(activeOpportunities);
     }
     
     /**
@@ -46,7 +54,13 @@ public class OpportunityRepository
      */
     public Opportunity findOpportunityById(String opportunityId)
     {
-        return findByIdInternal(opportunityId);
+        Opportunity opp = findByIdInternal(opportunityId);
+        
+        if(opp == null || opp.isDeleted()){
+            return null;
+        }
+        
+        return opp; 
     }
     
     /**
