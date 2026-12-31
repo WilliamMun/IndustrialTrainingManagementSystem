@@ -49,7 +49,7 @@ public class CompanyRepository
     private void addBatchAtomically(List<Company> batch){
         // Argument null check
         if (batch == null) {
-            throw new IllegalArgumentException("Opportunity list cannot be null.");
+            throw new IllegalArgumentException("Company list cannot be null.");
         }
         
         // Check duplicate list elements

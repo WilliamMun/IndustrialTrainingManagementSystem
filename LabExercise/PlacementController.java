@@ -1,33 +1,75 @@
-
+import java.util.List;
 /**
- * Write a description of class PlacementController here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Control Class- Coordinates action related to Placement
+ * @author Mun William
+ * @version 311226
  */
 public class PlacementController
 {
-    // instance variables - replace the example below with your own
-    private int x;
+    // instance variables
+    private PlacementRepository placementRepo;
+    private ApplicationRepository applicationRepo;
+    private OpportunityRepository opportunityRepo;
 
     /**
      * Constructor for objects of class PlacementController
      */
-    public PlacementController()
+    public PlacementController(PlacementRepository pl, ApplicationRepository app)
     {
+        // Argument null checking
+        if(pl == null || app == null){
+            throw new IllegalArgumentException("Invalid repository pointing.");
+        }
+        
         // initialise instance variables
-        x = 0;
+        this.placementRepo = pl;
+        this.applicationRepo = app;
     }
 
     /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
+     * Apply for placement 
+     * 
+     * @param   opportunityId   Opportunity to be applied
+     * @param   studentId       Student want to apply 
      */
-    public int sampleMethod(int y)
+    public void applyForPlacement(String studentId, String opportunityId)
     {
-        // put your code here
-        return x + y;
+        if (studentId == null || studentId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Student ID cannot be null or blank.");
+        }
+        
+        if (opportunityId == null || opportunityId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Opportunity ID cannot be null or blank.");
+        }
+        
+        String cleanStudentId = studentId.trim();
+        String cleanOpportunityId = opportunityId.trim();
+        Opportunity opp = opportunityRepo.findOpportunityById(cleanOpportunityId);
+        if (opp == null) {
+            throw new IllegalArgumentException("Opportunity not found or unavailable: " + cleanOpportunityId);
+        }
+        
+        String targetOppId = opp.getOpportunityId().trim();
+        if (opp.getCapacity() - opp.getApprovedCount() <= 0) {
+            throw new IllegalStateException("Opportunity is full: " + targetOppId);
+        }
+        
+        List<Placement> studentPlacements = placementRepo.findByStudentId(cleanStudentId);
+        for (Placement placement : studentPlacements) {
+            if (placement != null && Placement.STATUS_ACTIVE.equals(placement.getStatus())) {
+                throw new IllegalStateException("Student already has an active placement.");
+            }
+        }
+        
+        List<Application> studentApps = applicationRepo.findByStudentId(cleanStudentId);
+        for (Application existing : studentApps) {
+            if (Application.STATUS_PENDING.equals(existing.getStatus()) && existing.getOpportunityId() != null && targetOppId.equals(existing.getOpportunityId().trim())) {
+                throw new IllegalStateException("You already have a pending application for " + targetOppId + ".");
+            }
+        }
+        
+        String newAppId = applicationRepo.generateNextApplicationId();
+        Application application = new Application(newAppId, cleanStudentId, targetOppId);
+        applicationRepo.addNewApplication(application);
     }
 }

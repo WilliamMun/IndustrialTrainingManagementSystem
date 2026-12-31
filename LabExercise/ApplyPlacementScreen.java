@@ -114,12 +114,12 @@ public class ApplyPlacementScreen extends JFrame
         }
         
         // Get remaining slots, evaluate opportunity status
-        int remaining = opportunityController.getRemainingSlots(opportunityID);
+        int remaining = oppControl.getRemainingSlots(opportunityId);
         String status = remaining > 0 ? "Open" : "Closed";
         
         // Normal Flow of Data Retrieval 
         idValueLabel.setText(opp.getOpportunityId());
-        companyNameValueLabel.setText(opp.getCompanyName());
+        companyNameValueLabel.setText(oppControl.getCompanyName(opp.getOpportunityId()));
         positionValueLabel.setText(opp.getPosition());
         capacityValueLabel.setText(String.valueOf(opp.getCapacity()));
         remainingValueLabel.setText(String.valueOf(remaining));
@@ -131,17 +131,14 @@ public class ApplyPlacementScreen extends JFrame
      * Apply Placement 
      */
     public void handleApplyPlacement() {
-        // Execute apply process
-        boolean success = placeControl.applyForPlacement(studentId, opportunityId);
-        
-        // Handle output
-        if (success) {
-            JOptionPane.showMessageDialog(this, "Application submitted for this opportunity. Your application will be processed in three(3) to five(5) business days.");
+        try {
+            placeControl.applyForPlacement(studentId, opportunityId);
+            JOptionPane.showMessageDialog(this, "Application submitted for this opportunity. Your application will be processed in 3 to 5 business days.");
             displayOpportunityDetails();
             applyButton.setEnabled(false);
             applyButton.setText("Applied");
-        } else {
-            JOptionPane.showMessageDialog(this, "Unable to apply this opportunity. Please try again.");
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Application Failed", JOptionPane.ERROR_MESSAGE);
         }
     }
 }
