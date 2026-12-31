@@ -1,0 +1,33 @@
+#BlueJ class context
+#Thu Dec 31 14:26:46 MYT 2026
+comment0.target=PlacementRepository
+comment0.text=\n Control Class - Stores the collections of Placement objects\n @author Mun William\n @version 311226\n
+comment1.target=PlacementRepository()
+comment1.text=\n Default Constructor for objects of class PlacementRepository\n
+comment10.params=text
+comment10.target=boolean isAllAsciiDigits(java.lang.String)
+comment10.text=\n Private helper function to verify if all characters are ASCII digits\n\n @param text Text to be verified\n @return Boolean value true or false\n
+comment2.params=existing
+comment2.target=PlacementRepository(java.util.List)
+comment2.text=\n Parameterized Constructor for objects of class PlacementRepository\n
+comment3.params=studentId
+comment3.target=java.util.List findByStudentId(java.lang.String)
+comment3.text=\n Find Placement objects by studentId\n\n @param studentId Student to be found\n @return List of matching Placement objects\n
+comment4.params=placementId
+comment4.target=Placement findPlacementById(java.lang.String)
+comment4.text=\n Find Placement object by its ID\n\n @param placementId ID to be found\n @return Placement object\n
+comment5.params=placement
+comment5.target=void addNewPlacement(Placement)
+comment5.text=\n Add a new Placement object into the list\n\n @param placement New Placement object to be added\n
+comment6.target=java.lang.String generateNextPlacementId()
+comment6.text=\n Generate new placementId\n\n @return New PlacementId\n
+comment7.params=batch
+comment7.target=void addBatchAtomically(java.util.List)
+comment7.text=\n Private helper function to add a new list of placements into current list\n\n @param batch A list of Placement objects\n
+comment8.params=placement
+comment8.target=void validatePlacement(Placement)
+comment8.text=\n Private helper function to validate the Placement object\n\n @param placement Placement instance to be validated\n
+comment9.params=placementId
+comment9.target=Placement findByIdInternal(java.lang.String)
+comment9.text=\n Private helper function to find placement by its ID inside the class\n\n @param placementId ID to be found\n @return The Placement object\n
+numComments=11

@@ -1,33 +1,113 @@
 
 /**
- * Write a description of class Application here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Entity class- Application
+ * @author Mun William
+ * @version 311226
  */
 public class Application
 {
-    // instance variables - replace the example below with your own
-    private int x;
+    // instance variables 
+    public static final String STATUS_PENDING = "Pending";
+    public static final String STATUS_APPROVED = "Approved";
+    public static final String STATUS_REJECTED = "Rejected";
+    private String applicationId;
+    private String appliedBy;
+    private String opportunityId;
+    private String status;
+    private String reviewedBy;
 
     /**
-     * Constructor for objects of class Application
+     * Parameterized Constructor for objects of class Application
      */
-    public Application()
+    public Application(String applicationId, String appliedBy, String opportunityId, String status, String reviewedBy)
     {
-        // initialise instance variables
-        x = 0;
+        if(applicationId != null && appliedBy != null && opportunityId != null && status != null && reviewedBy != null){
+            this.applicationId = applicationId;
+            this.appliedBy = appliedBy;
+            this.opportunityId = opportunityId;
+            this.status = status;
+            this.reviewedBy = reviewedBy;
+        } else {
+            throw new IllegalArgumentException("Application data cannot be blank.");
+        }
     }
-
+    
     /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
+     * Parameterized Constructor for objects of class Application
      */
-    public int sampleMethod(int y)
+    public Application(String applicationId, String appliedBy, String opportunityId)
     {
-        // put your code here
-        return x + y;
+        if(applicationId != null && appliedBy != null && opportunityId != null){
+            this.applicationId = applicationId;
+            this.appliedBy = appliedBy;
+            this.opportunityId = opportunityId;
+            this.status = "Pending";
+            this.reviewedBy = "";
+        } else {
+            throw new IllegalArgumentException("Application data cannot be blank.");
+        }
+    }
+    
+    /**
+     * Getter method for applicationId
+     * 
+     * @return  applicationId
+     */
+    public String getApplicationId() {
+        return applicationId;
+    }
+    
+    /**
+     * Getter method for appliedBy 
+     * 
+     * @return appliedBy
+     */
+    public String getAppliedBy() {
+        return appliedBy;
+    }
+    
+    /**
+     * Getter method for opportunityId 
+     * 
+     * @return opportunityId
+     */
+    public String getOpportunityId() {
+        return opportunityId;
+    }
+    
+    /**
+     * Getter method for status
+     * 
+     * @return status
+     */
+    public String getStatus() {
+        return status;
+    }     
+    
+    /**
+     * Setter method for status
+     * 
+     * @param   status   new status to pass in
+     */
+    public void setStatus(String status) {
+        this.status = status;
+    }
+    
+    /**
+     * Getter method for reviewedBy
+     * 
+     * @return   status   reviwedBy
+     */
+    public String getReviewedBy() {
+        return reviewedBy;
+    }
+    
+    /**
+     * Setter method for reviewedBy
+     * 
+     * @param   reviewedBy   new reviewedBy to pass in
+     */
+    public void setReviewedBy(String reviewedBy) {
+        this.reviewedBy = reviewedBy;
     }
 }

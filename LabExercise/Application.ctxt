@@ -1,0 +1,27 @@
+#BlueJ class context
+#Thu Dec 31 14:09:19 MYT 2026
+comment0.target=Application
+comment0.text=\n Entity class- Application\n @author Mun William\n @version 311226\n
+comment1.params=applicationId appliedBy opportunityId status reviewedBy
+comment1.target=Application(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)
+comment1.text=\n Parameterized Constructor for objects of class Application\n
+comment2.params=applicationId appliedBy opportunityId
+comment2.target=Application(java.lang.String, java.lang.String, java.lang.String)
+comment2.text=\n Parameterized Constructor for objects of class Application\n
+comment3.target=java.lang.String getApplicationId()
+comment3.text=\n Getter method for applicationId\n \n @return  applicationId\n
+comment4.target=java.lang.String getAppliedBy()
+comment4.text=\n Getter method for appliedBy \n \n @return appliedBy\n
+comment5.target=java.lang.String getOpportunityId()
+comment5.text=\n Getter method for opportunityId \n \n @return opportunityId\n
+comment6.target=java.lang.String getStatus()
+comment6.text=\n Getter method for status\n \n @return status\n
+comment7.params=status
+comment7.target=void setStatus(java.lang.String)
+comment7.text=\n Setter method for status\n \n @param   status   new status to pass in\n
+comment8.target=java.lang.String getReviewedBy()
+comment8.text=\n Getter method for reviewedBy\n \n @return   status   reviwedBy\n
+comment9.params=reviewedBy
+comment9.target=void setReviewedBy(java.lang.String)
+comment9.text=\n Setter method for reviewedBy\n \n @param   reviewedBy   new reviewedBy to pass in\n
+numComments=10

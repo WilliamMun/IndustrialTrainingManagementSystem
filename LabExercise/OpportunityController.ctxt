@@ -1,0 +1,28 @@
+#BlueJ class context
+#Thu Dec 31 12:13:59 MYT 2026
+comment0.target=OpportunityController
+comment0.text=\n Control Class- Coordinates action related to opportunity\n @author Mun William\n @version 311226\n
+comment1.params=op comp
+comment1.target=OpportunityController(OpportunityRepository, CompanyRepository)
+comment1.text=\n Constructor for objects of class OpportunityController\n
+comment2.target=java.util.List getAllOpportunities()
+comment2.text=\n Query and return all opportunities available in repository\n\n @return    List of opportunities\n
+comment3.params=keyword
+comment3.target=java.util.List filterOpportunities(java.lang.String)
+comment3.text=\n Filter the opportunities list by keyword \n
+comment4.params=opportunityId
+comment4.target=java.lang.String getCompanyName(java.lang.String)
+comment4.text=\n Get companyName who created/owned the opportunity \n \n @param   opportunityId   Opportunity to be found its company \n
+comment5.params=opportunityId
+comment5.target=int getRemainingSlots(java.lang.String)
+comment5.text=\n Get the opportunity remaining slots\n
+comment6.params=opportunityId
+comment6.target=Opportunity getOpportunityById(java.lang.String)
+comment6.text=\n Get Opportunity object by its id\n \n @param   opportunityId   OpportunityId to be found its object\n @return  Opportunity \n
+comment7.params=value
+comment7.target=boolean isBlank(java.lang.String)
+comment7.text=\n Private Helper Function- Check whether argument is blank \n \n @param   value  String to be checked\n
+comment8.params=text
+comment8.target=java.lang.String safeLower(java.lang.String)
+comment8.text=\n Private Helper Functin- Convert the string to all lowercase with conditional checking\n
+numComments=9

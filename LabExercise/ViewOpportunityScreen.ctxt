@@ -1,0 +1,24 @@
+#BlueJ class context
+#Thu Dec 31 12:10:56 MYT 2026
+comment0.target=ViewOpportunityScreen
+comment0.text=\n Boundary Class- View available opportunities list screen \n @author Mun William\n @version 291226\n
+comment1.params=studentId op pl
+comment1.target=ViewOpportunityScreen(java.lang.String, OpportunityController, PlacementController)
+comment1.text=\n Constructor for objects of class ViewOpportunityScreen\n \n @param  studentId  Student ID input from student (user)\n @param  op OpportunityController instance\n @throws IllegalArgumentException \n
+comment2.params=g
+comment2.target=void paintComponent(java.awt.Graphics)
+comment3.params=row column
+comment3.target=boolean isCellEditable(int, int)
+comment4.params=g
+comment4.target=void paintComponent(java.awt.Graphics)
+comment5.target=void displayOpportunities()
+comment5.text=\n Display Opportunity List By Default (Without Parameter, Display All Available Opportunities Created by All)\n
+comment6.target=void handleSearchOpportunities()
+comment6.text=\n Search Opportunity\n
+comment7.params=opportunityId
+comment7.target=void openOpportunityDetails(java.lang.String)
+comment7.text=\n Open New Window for Viewing its Details \n \n @param  opportunityId  Selected opportunityId is passed in \n
+comment8.params=opportunities
+comment8.target=void displayOpportunities(java.util.List)
+comment8.text=\n A Helper Function to Populate the Opportunity List Table \n\n @param  opportunities  A list of opportunities want to be populated inside the table\n
+numComments=9

@@ -1,0 +1,22 @@
+#BlueJ class context
+#Thu Dec 31 13:03:32 MYT 2026
+comment0.target=CompanyRepository
+comment0.text=\n Control Class- Stores collections of companies \n @author Mun William\n @version 311226\n
+comment1.target=CompanyRepository()
+comment1.text=\n Default Constructor for objects of class CompanyRepository\n
+comment2.params=existing
+comment2.target=CompanyRepository(java.util.List)
+comment2.text=\n Parameterized Constructor for objects of class CompanyRepository\n
+comment3.params=companyId
+comment3.target=Company findCompanyById(java.lang.String)
+comment3.text=\n Find Company object by its ID \n \n @param    companyId   Id to be found \n @return   Company     Company object\n
+comment4.params=batch
+comment4.target=void addBatchAtomically(java.util.List)
+comment4.text=\n Private helper function to add a new list of companies into current list\n \n @param   batch  A list of Company object\n
+comment5.params=comp
+comment5.target=void validateCompany(Company)
+comment5.text=\n Private helper function to validate the company list \n \n @param   comp   Company instance to be validated \n
+comment6.params=companyId
+comment6.target=Company findByIdInternal(java.lang.String)
+comment6.text=\ \n Private helper function to find company by its id inside the class\n \n @param   companyId   Id to be found \n @return  the Company object\n
+numComments=7

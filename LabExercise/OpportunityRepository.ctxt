@@ -1,0 +1,24 @@
+#BlueJ class context
+#Thu Dec 31 12:06:58 MYT 2026
+comment0.target=OpportunityRepository
+comment0.text=\n Control Class- Stores the collections of available opportunities\n @author Mun William\n @version 311226\n
+comment1.target=OpportunityRepository()
+comment1.text=\n Default Constructor for objects of class OpportunityRepository\n
+comment2.params=existing
+comment2.target=OpportunityRepository(java.util.List)
+comment2.text=\n Parameterized constructor for objects of class OpportunityRepository\n
+comment3.target=java.util.List getActiveOpportunities()
+comment3.text=\n Getter method of opportunities\n\n @return    An unmodifiable list of opportunities which are active\n
+comment4.params=opportunityId
+comment4.target=Opportunity findOpportunityById(java.lang.String)
+comment4.text=\n Get Opportunity object based on ID\n
+comment5.params=batch
+comment5.target=void addBatchAtomically(java.util.List)
+comment5.text=\n Private helper function to add a new list of opportunities into current list\n \n @param   batch  A list of Opportunity object\n
+comment6.params=opp
+comment6.target=void validateOpportunity(Opportunity)
+comment6.text=\n Private helper function to validate the opportunities list \n \n @param   opp   Opportunity instance to be validated \n
+comment7.params=opportunityId
+comment7.target=Opportunity findByIdInternal(java.lang.String)
+comment7.text=\ \n Private helper function to find opportunity by its id inside the class\n \n @param   opportunityId   Id to be found \n @return  the Opportunity object\n
+numComments=8
