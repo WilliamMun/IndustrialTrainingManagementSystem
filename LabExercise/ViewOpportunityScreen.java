@@ -1,6 +1,8 @@
 import javax.swing.*;
 import javax.swing.table.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.List;
 /**
  * Boundary Class- View available opportunities list screen 
@@ -147,6 +149,14 @@ public class ViewOpportunityScreen extends JFrame
     public void openOpportunityDetails(String opportunityId)
     {
         ApplyPlacementScreen applyScreen = new ApplyPlacementScreen(studentId, opportunityId, oppControl, placeControl);
+        // To allow data update after student apply for placement (if any)
+        applyScreen.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                handleSearchOpportunities();
+            }
+        });
+        
         applyScreen.displayOpportunityDetails();
         applyScreen.setVisible(true);
     }
@@ -205,13 +215,8 @@ public class ViewOpportunityScreen extends JFrame
             // Set text inside button 
             setText(value == null ? "View" : value.toString());
             
-            if (isSelected) {
-                setForeground(table.getSelectionForeground());
-                setBackground(table.getSelectionBackground());
-            } else {
-                setForeground(table.getForeground());
-                setBackground(UIManager.getColor("Button.background"));
-            }
+            setForeground(UIManager.getColor("Button.foreground"));
+            setBackground(UIManager.getColor("Button.background"));
             return this;
         }
     }

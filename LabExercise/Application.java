@@ -26,6 +26,10 @@ public class Application
             this.applicationId = applicationId;
             this.appliedBy = appliedBy;
             this.opportunityId = opportunityId;
+            
+            if (!STATUS_PENDING.equals(status) && !STATUS_APPROVED.equals(status) && !STATUS_REJECTED.equals(status)) {
+                throw new IllegalArgumentException("Invalid placement status");
+            }
             this.status = status;
             this.reviewedBy = reviewedBy;
         } else {
@@ -91,6 +95,9 @@ public class Application
      * @param   status   new status to pass in
      */
     public void setStatus(String status) {
+        if (!STATUS_PENDING.equals(status) && !STATUS_APPROVED.equals(status) && !STATUS_REJECTED.equals(status)) {
+            throw new IllegalArgumentException("Invalid placement status");
+        }
         this.status = status;
     }
     

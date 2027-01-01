@@ -2,7 +2,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.lang.String;
 /**
  * Control Class- Coordinates action related to opportunity
  * @author Mun William
@@ -79,7 +78,14 @@ public class OpportunityController
     public String getCompanyName(String opportunityId)
     {
         Opportunity opp = opportunityRepo.findOpportunityById(opportunityId);
+        if(opp == null){
+            throw new IllegalArgumentException("Opportunity not found.");
+        }
+        
         Company comp = companyRepo.findCompanyById(opp.getCompanyId());
+        if(comp == null){
+            throw new IllegalArgumentException("Company not found.");
+        }
         
         return comp.getCompanyName();
     }

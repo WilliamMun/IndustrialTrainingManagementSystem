@@ -14,16 +14,17 @@ public class PlacementController
     /**
      * Constructor for objects of class PlacementController
      */
-    public PlacementController(PlacementRepository pl, ApplicationRepository app)
+    public PlacementController(PlacementRepository pl, ApplicationRepository app, OpportunityRepository op)
     {
         // Argument null checking
-        if(pl == null || app == null){
+        if(pl == null || app == null || op == null){
             throw new IllegalArgumentException("Invalid repository pointing.");
         }
         
         // initialise instance variables
         this.placementRepo = pl;
         this.applicationRepo = app;
+        this.opportunityRepo = op;
     }
 
     /**
@@ -56,7 +57,7 @@ public class PlacementController
         
         List<Placement> studentPlacements = placementRepo.findByStudentId(cleanStudentId);
         for (Placement placement : studentPlacements) {
-            if (placement != null && Placement.STATUS_ACTIVE.equals(placement.getStatus())) {
+            if (placement != null && (Placement.STATUS_ACTIVE.equals(placement.getStatus()) || Placement.STATUS_WAITING.equals(placement.getStatus()))) {
                 throw new IllegalStateException("Student already has an active placement.");
             }
         }

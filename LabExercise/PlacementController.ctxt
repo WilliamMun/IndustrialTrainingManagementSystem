@@ -1,9 +1,9 @@
 #BlueJ class context
-#Fri Jan 01 23:31:10 MYT 2027
+#Fri Jan 01 23:32:35 MYT 2027
 comment0.target=PlacementController
 comment0.text=\r\n Control Class- Coordinates action related to Placement\r\n @author Mun William\r\n @version 311226\r\n
-comment1.params=pl app
-comment1.target=PlacementController(PlacementRepository, ApplicationRepository)
+comment1.params=pl app op
+comment1.target=PlacementController(PlacementRepository, ApplicationRepository, OpportunityRepository)
 comment1.text=\r\n Constructor for objects of class PlacementController\r\n
 comment2.params=studentId opportunityId
 comment2.target=void applyForPlacement(java.lang.String, java.lang.String)

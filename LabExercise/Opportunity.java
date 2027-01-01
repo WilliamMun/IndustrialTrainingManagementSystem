@@ -110,14 +110,22 @@ public class Opportunity
      * Increment the approvedCount by 1
      */
     public void incrementApprovedCount() {
-        this.approvedCount += 1;
+        if(approvedCount < capacity){
+            this.approvedCount += 1;
+        } else {
+            throw new IllegalArgumentException("Opportunity capacity is full.");
+        }
     }
     
     /**
      * Decrement the approvedCount by 1
      */
     public void decrementApprovedCount() {
-        this.approvedCount -= 1;
+        if(approvedCount > 0){
+            this.approvedCount -= 1;
+        } else {
+            throw new IllegalArgumentException("Opportunity is still empty.");
+        }
     }
     
     /**
