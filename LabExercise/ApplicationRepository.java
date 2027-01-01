@@ -104,6 +104,7 @@ public class ApplicationRepository
         }
         return String.format("APP%03d", maxNumber + 1);
     }
+    
     /**
      * Private helper function to add a new list of applications into current list
      * 
