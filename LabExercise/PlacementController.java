@@ -73,4 +73,31 @@ public class PlacementController
         Application application = new Application(newAppId, cleanStudentId, targetOppId);
         applicationRepo.addNewApplication(application);
     }
+    
+    /**
+     * Get all pending applications for review
+     * 
+     * @return list of pending applications
+     */
+    public List<Application> getUnapprovedApplications(){
+        return applicationRepo.findUnapprovedApplications();
+    }
+    
+    /**
+     * Get a single application by Id
+     * 
+     * @param application id to look up
+     * @return matching application object
+     */
+    
+    public Application getApplication(String applicationId){
+        if (applicationId == null || applicationId.trim().isEmpty()){
+            throw new IllegalArgumentException("Application Id cannot be null or blank.");
+        }
+        Application app = applicationRepo.findApplicationById(applicationId.trim());
+        if (app == null){
+            throw new IllegalArgumentException("Application not found: ");
+        }
+        return app;
+    }
 }
