@@ -81,4 +81,22 @@ public class PlacementController
     public List<Application> getUnapprovedApplications(){
         return applicationRepo.findUnapprovedApplications();
     }
+    
+    /**
+     * Get a single application by Id
+     * 
+     * @param application id to look up
+     * @return matching application object
+     */
+    
+    public Application getApplication(String applicationId){
+        if (applicationId == null || applicationId.trim().isEmpty()){
+            throw new IllegalArgumentException("Application Id cannot be null or blank.");
+        }
+        Application app = applicationRepo.findApplicationById(applicationId.trim());
+        if (app == null){
+            throw new IllegalArgumentException("Application not found: ");
+        }
+        return app;
+    }
 }

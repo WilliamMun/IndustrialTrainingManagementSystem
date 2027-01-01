@@ -1,5 +1,5 @@
 #BlueJ class context
-#Fri Jan 01 23:22:47 MYT 2027
+#Fri Jan 01 23:31:10 MYT 2027
 comment0.target=PlacementController
 comment0.text=\r\n Control Class- Coordinates action related to Placement\r\n @author Mun William\r\n @version 311226\r\n
 comment1.params=pl app
@@ -10,4 +10,7 @@ comment2.target=void applyForPlacement(java.lang.String, java.lang.String)
 comment2.text=\r\n Apply for placement \r\n \r\n @param   opportunityId   Opportunity to be applied\r\n @param   studentId       Student want to apply \r\n
 comment3.target=java.util.List getUnapprovedApplications()
 comment3.text=\r\n Get all pending applications for review\r\n \r\n @return list of pending applications\r\n
-numComments=4
+comment4.params=applicationId
+comment4.target=Application getApplication(java.lang.String)
+comment4.text=\r\n Get a single application by Id\r\n \r\n @param application id to look up\r\n @return matching application object\r\n
+numComments=5
