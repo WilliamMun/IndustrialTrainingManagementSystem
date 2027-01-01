@@ -72,4 +72,13 @@ public class PlacementController
         Application application = new Application(newAppId, cleanStudentId, targetOppId);
         applicationRepo.addNewApplication(application);
     }
+    
+    /**
+     * Get all pending applications for review
+     * 
+     * @return list of pending applications
+     */
+    public List<Application> getUnapprovedApplications(){
+        return applicationRepo.findUnapprovedApplications();
+    }
 }

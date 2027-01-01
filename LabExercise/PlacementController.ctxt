@@ -1,11 +1,13 @@
 #BlueJ class context
-#Thu Dec 31 14:30:55 MYT 2026
+#Fri Jan 01 23:22:47 MYT 2027
 comment0.target=PlacementController
-comment0.text=\n Control Class- Coordinates action related to Placement\n @author Mun William\n @version 311226\n
+comment0.text=\r\n Control Class- Coordinates action related to Placement\r\n @author Mun William\r\n @version 311226\r\n
 comment1.params=pl app
 comment1.target=PlacementController(PlacementRepository, ApplicationRepository)
-comment1.text=\n Constructor for objects of class PlacementController\n
+comment1.text=\r\n Constructor for objects of class PlacementController\r\n
 comment2.params=studentId opportunityId
 comment2.target=void applyForPlacement(java.lang.String, java.lang.String)
-comment2.text=\n Apply for placement \n \n @param   opportunityId   Opportunity to be applied\n @param   studentId       Student want to apply \n
-numComments=3
+comment2.text=\r\n Apply for placement \r\n \r\n @param   opportunityId   Opportunity to be applied\r\n @param   studentId       Student want to apply \r\n
+comment3.target=java.util.List getUnapprovedApplications()
+comment3.text=\r\n Get all pending applications for review\r\n \r\n @return list of pending applications\r\n
+numComments=4

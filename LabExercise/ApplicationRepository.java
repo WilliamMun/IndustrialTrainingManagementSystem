@@ -186,4 +186,19 @@ public class ApplicationRepository
         }
         return true;
     }
+    
+    /**
+     * Find all pending/unapproved applications
+     * 
+     * @return list of pending application objects
+     */
+    public List<Application> findUnapprovedApplications(){
+        List<Application> matches = new ArrayList<>();
+        for (Application app : applications) {
+            if (app != null && Application.STATUS_PENDING.equals(app.getStatus())){
+                matches.add(app);
+            }
+        }
+        return matches;
+    }
 }
