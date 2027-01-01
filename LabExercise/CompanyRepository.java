@@ -92,12 +92,12 @@ public class CompanyRepository
      */
     private Company findByIdInternal(String companyId)
     {
-        if (companyId == null) {
+        if (companyId == null || companyId.trim().isEmpty()) {
             return null;
         }
         
         for (Company comp : companies) {
-            if (comp != null && companyId.equals(comp.getCompanyId())) {
+            if (comp != null && companyId.trim().equals(comp.getCompanyId().trim())) {
                 return comp;
             }
         }

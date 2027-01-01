@@ -1,5 +1,5 @@
 #BlueJ class context
-#Thu Dec 31 12:16:33 MYT 2026
+#Thu Dec 31 15:22:03 MYT 2026
 comment0.target=Opportunity
 comment0.text=\n Entity Class- Opportunity\n @author Mun William\n @version 311226\n
 comment1.params=opportunityId companyId position capacity approvedCount createdBy

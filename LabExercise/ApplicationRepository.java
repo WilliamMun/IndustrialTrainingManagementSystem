@@ -91,7 +91,7 @@ public class ApplicationRepository
             String id = app.getApplicationId().trim();
             if (id.startsWith("APP")) {
                 
-                String suffix = id.substring(4);
+                String suffix = id.substring(3);
                 if (isAllAsciiDigits(suffix) && suffix.length() <= 9) {
                     int num = Integer.parseInt(suffix);
                     if (num > maxNumber) {
@@ -155,12 +155,12 @@ public class ApplicationRepository
      */
     private Application findByIdInternal(String applicationId)
     {
-        if (applicationId == null) {
+        if (applicationId == null || applicationId.trim().isEmpty()) {
             return null;
         }
         
         for (Application app : applications) {
-            if (app != null && applicationId.equals(app.getApplicationId())) {
+            if (app != null && applicationId.trim().equals(app.getApplicationId().trim())) {
                 return app;
             }
         }

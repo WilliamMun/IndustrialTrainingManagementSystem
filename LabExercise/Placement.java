@@ -96,7 +96,7 @@ public class Placement
         this.opportunityId = opportunityId;
         this.startDate = startDate;
         this.endDate = endDate;
-        this.status = "Waiting";
+        this.status = STATUS_WAITING;
         this.evaluationId = "";
     }
     
@@ -161,6 +161,10 @@ public class Placement
     }
 
     public void setStatus(String status) {
+        if (!STATUS_ACTIVE.equals(status) && !STATUS_ENDED.equals(status) && !STATUS_WAITING.equals(status)) {
+            throw new IllegalArgumentException("Invalid placement status");
+        }
+        
         this.status = status;
     }
 
