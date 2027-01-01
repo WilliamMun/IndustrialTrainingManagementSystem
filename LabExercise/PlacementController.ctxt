@@ -1,5 +1,5 @@
 #BlueJ class context
-#Fri Jan 01 23:32:35 MYT 2027
+#Sat Jan 02 00:56:21 MYT 2027
 comment0.target=PlacementController
 comment0.text=\r\n Control Class- Coordinates action related to Placement\r\n @author Mun William\r\n @version 311226\r\n
 comment1.params=pl app op
@@ -13,4 +13,10 @@ comment3.text=\r\n Get all pending applications for review\r\n \r\n @return list
 comment4.params=applicationId
 comment4.target=Application getApplication(java.lang.String)
 comment4.text=\r\n Get a single application by Id\r\n \r\n @param application id to look up\r\n @return matching application object\r\n
-numComments=5
+comment5.params=applicationId coordinatorId
+comment5.target=java.lang.String rejectApplication(java.lang.String, java.lang.String)
+comment5.text=\r\n Reject a pending application\r\n \r\n @param application Id to reject\r\n @param  coordinatot Id of the reviewing coordinator\r\n
+comment6.params=applicationId coordinatorId academicSupervisorId startDate endDate
+comment6.target=java.lang.String approveApplication(java.lang.String, java.lang.String, java.lang.String, java.time.LocalDate, java.time.LocalDate)
+comment6.text=\r\n Approve a pending application, create a placement and autocance other pending applications\r\n \r\n @param application Id to approve\r\n @param coordinatot Id of the reviewing coordinator\r\n @param startDate placement start date\r\n @param endDate placement end date\r\n @return status message for the coordinator UI\r\n
+numComments=7
