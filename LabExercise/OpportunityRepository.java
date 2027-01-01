@@ -114,12 +114,12 @@ public class OpportunityRepository
      */
     private Opportunity findByIdInternal(String opportunityId)
     {
-        if (opportunityId == null) {
+        if (opportunityId == null || opportunityId.trim().isEmpty()) {
             return null;
         }
         
         for (Opportunity opp : opportunities) {
-            if (opp != null && opportunityId.equals(opp.getOpportunityId())) {
+            if (opp != null && opportunityId.trim().equals(opp.getOpportunityId().trim())) {
                 return opp;
             }
         }

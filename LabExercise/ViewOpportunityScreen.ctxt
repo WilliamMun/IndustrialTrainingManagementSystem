@@ -1,5 +1,5 @@
 #BlueJ class context
-#Thu Dec 31 12:10:56 MYT 2026
+#Fri Jan 01 23:20:50 MYT 2027
 comment0.target=ViewOpportunityScreen
 comment0.text=\n Boundary Class- View available opportunities list screen \n @author Mun William\n @version 291226\n
 comment1.params=studentId op pl
@@ -18,7 +18,9 @@ comment6.text=\n Search Opportunity\n
 comment7.params=opportunityId
 comment7.target=void openOpportunityDetails(java.lang.String)
 comment7.text=\n Open New Window for Viewing its Details \n \n @param  opportunityId  Selected opportunityId is passed in \n
-comment8.params=opportunities
-comment8.target=void displayOpportunities(java.util.List)
-comment8.text=\n A Helper Function to Populate the Opportunity List Table \n\n @param  opportunities  A list of opportunities want to be populated inside the table\n
-numComments=9
+comment8.params=e
+comment8.target=void windowClosed(java.awt.event.WindowEvent)
+comment9.params=opportunities
+comment9.target=void displayOpportunities(java.util.List)
+comment9.text=\n A Helper Function to Populate the Opportunity List Table \n\n @param  opportunities  A list of opportunities want to be populated inside the table\n
+numComments=10
