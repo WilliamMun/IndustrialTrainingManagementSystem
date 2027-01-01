@@ -100,4 +100,26 @@ public class PlacementController
         }
         return app;
     }
+    
+    /**
+     * Reject a pending application
+     * 
+     * @param application Id to reject
+     * @param  coordinatot Id of the reviewing coordinator
+     */
+    
+    public String rejectApplication(String applicationId, String coordinatorId){
+        Application app = getApplication(applicationId);
+        if  (coordinatorId == null || coordinatorId.trim().isEmpty()){
+            throw new IllegalArgumentException("Coordinator ID cannot be null or blank.");
+        }
+        
+        if (!Application.STATUS_PENDING.equals(app.getStatus())){
+            throw new IllegalStateException("No change: application is not Pending.");
+        }
+        
+        app.setStatus(Application.STATUS_REJECTED);
+        app.setReviewedBy(coordinatorId.trim());
+        return "Application Rejected.";
+    }
 }
