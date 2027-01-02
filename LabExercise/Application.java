@@ -10,7 +10,7 @@ public class Application
     public static final String STATUS_PENDING = "Pending";
     public static final String STATUS_APPROVED = "Approved";
     public static final String STATUS_REJECTED = "Rejected";
-    public static final String STATSUS_CANCELLED = "Cancelled";
+    public static final String STATUS_CANCELLED = "Cancelled";
     private String applicationId;
     private String appliedBy;
     private String opportunityId;

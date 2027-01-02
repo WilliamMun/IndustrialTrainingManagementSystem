@@ -1,4 +1,5 @@
 import java.util.List;
+import java.time.LocalDate;
 /**
  * Control Class- Coordinates action related to Placement
  * @author Mun William
@@ -113,5 +114,91 @@ public class PlacementController
         }
         
         return placementRepo.findActivePlacementByStudentId(studentId.trim()); 
+    }
+  
+    /**
+     * Reject a pending application
+     * 
+     * @param application Id to reject
+     * @param  coordinatot Id of the reviewing coordinator
+     */
+    public String rejectApplication(String applicationId, String coordinatorId){
+        Application app = getApplication(applicationId);
+        if  (coordinatorId == null || coordinatorId.trim().isEmpty()){
+            throw new IllegalArgumentException("Coordinator ID cannot be null or blank.");
+        }
+        
+        if (!Application.STATUS_PENDING.equals(app.getStatus())){
+            throw new IllegalStateException("No change: application is not Pending.");
+        }
+        
+        app.setStatus(Application.STATUS_REJECTED);
+        app.setReviewedBy(coordinatorId.trim());
+        return "Application Rejected.";
+    }
+    
+    /**
+     * Approve a pending application, create a placement and autocance other pending applications
+     * 
+     * @param application Id to approve
+     * @param coordinatot Id of the reviewing coordinator
+     * @param startDate placement start date
+     * @param endDate placement end date
+     * @return status message for the coordinator UI
+     */
+    
+    public String approveApplication(String applicationId, String coordinatorId, String academicSupervisorId, LocalDate startDate, LocalDate endDate){
+        Application app = getApplication(applicationId);
+        if (coordinatorId == null || coordinatorId.trim().isEmpty()){
+            throw new IllegalArgumentException("Coordinator ID cannot be null or blank.");
+        }
+        
+        // 1. only pending application can be approved
+        if (!Application.STATUS_PENDING.equals(app.getStatus())) {
+            return "No change: application is not Pending.";
+        }
+        
+        String studentId = app.getAppliedBy().trim();
+        String oppId = app.getOpportunityId().trim();
+        String cleanCoordId = coordinatorId.trim();
+        
+        Opportunity opp = opportunityRepo.findOpportunityById(oppId);
+        if (opp == null) {
+            throw new IllegalArgumentException("Opportunity not found: " + oppId);
+        }
+        
+        // 2. check if the student already has an active placement
+        List<Placement> studentPlacements = placementRepo.findByStudentId(studentId);
+        for (Placement existing : studentPlacements) {
+            if (existing != null && Placement.STATUS_ACTIVE.equals(existing.getStatus())) {
+                return "Student already has an active placement.";
+            }
+        }
+        
+        // 3. check capacity 
+        if (opp.getCapacity() - opp.getApprovedCount() <= 0) {
+            app.setStatus(Application.STATUS_REJECTED);
+            app.setReviewedBy(cleanCoordId);
+            return "Capacity full — application Rejected.";
+        }
+        
+        // 4. approve application and update opportunity count 
+        app.setStatus(Application.STATUS_APPROVED);
+        app.setReviewedBy(cleanCoordId);
+        opp.incrementApprovedCount();
+        
+        // 5. create and store placement
+        String newPlacementId = placementRepo.generateNextPlacementId();
+        Placement placement = new Placement(newPlacementId, studentId, academicSupervisorId, oppId, startDate, endDate);
+        placementRepo.addNewPlacement(placement);
+        
+        // 6. autocancel other pending applications
+        List<Application> studentApps = applicationRepo.findByStudentId(studentId);
+        for (Application other : studentApps) {
+            if (other != null && !other.getApplicationId().equals(app.getApplicationId()) && Application.STATUS_PENDING.equals(other.getStatus())) {
+                other.setStatus(Application.STATUS_CANCELLED);
+            }
+        }
+        return "Approved; Placement created and other Pending applications Cancelled.";
     }
 }
