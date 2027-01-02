@@ -1,0 +1,13 @@
+#BlueJ class context
+#Sat Jan 02 16:12:44 MYT 2027
+comment0.target=ApproveApplicationDetailScreen
+comment0.text=\r\n boundary class to view selected application details and approve or reject\r\n
+comment1.params=coordinatorId applicationId op pl
+comment1.target=ApproveApplicationDetailScreen(java.lang.String, java.lang.String, OpportunityController, PlacementController)
+comment2.target=void displayApplicationDetails()
+comment2.text=\r\n fetch and display selected application details\r\n
+comment3.target=void submitApproveRequest()
+comment3.text=\r\n handle approve button click\r\n
+comment4.target=void submitRejectRequest()
+comment4.text=\r\n handle reject button click\r\n
+numComments=5
