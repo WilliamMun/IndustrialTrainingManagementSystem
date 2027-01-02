@@ -1,0 +1,18 @@
+#BlueJ class context
+#Sat Jan 02 15:36:29 MYT 2027
+comment0.target=ApproveApplicationScreen
+comment0.text=\ \r\nboundary class to view pending applications list for coordinator\r\n
+comment1.params=coordinatorId op pl
+comment1.target=ApproveApplicationScreen(java.lang.String, OpportunityController, PlacementController)
+comment2.params=row column
+comment2.target=boolean isCellEditable(int, int)
+comment3.params=g
+comment3.target=void paintComponent(java.awt.Graphics)
+comment4.target=void displayApplication()
+comment4.text=\r\n load and display all pending applications\r\n
+comment5.params=applicationId
+comment5.target=void openApplicationDetails(java.lang.String)
+comment5.text=\r\n open detail screen for the selected application\r\n
+comment6.params=e
+comment6.target=void windowClosed(java.awt.event.WindowEvent)
+numComments=7
