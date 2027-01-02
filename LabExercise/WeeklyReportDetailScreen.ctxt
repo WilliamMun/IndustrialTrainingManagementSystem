@@ -1,0 +1,9 @@
+#BlueJ class context
+#Sat Jan 02 17:27:05 MYT 2027
+comment0.target=WeeklyReportDetailScreen
+comment0.text=\n Boundary Class- View report details screen\n @author Mun William\n @version 020127\n
+comment1.params=studentId placementId weekNo weekStart weekEnd reportControl
+comment1.target=WeeklyReportDetailScreen(java.lang.String, java.lang.String, int, java.time.LocalDate, java.time.LocalDate, WeeklyReportController)
+comment2.target=void loadReportDetails()
+comment3.target=void handleReportAction()
+numComments=4

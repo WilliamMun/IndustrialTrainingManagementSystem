@@ -1,5 +1,5 @@
 #BlueJ class context
-#Sat Jan 02 01:16:42 MYT 2027
+#Sat Jan 02 16:58:05 MYT 2027
 comment0.target=PlacementController
 comment0.text=\n Control Class- Coordinates action related to Placement\n @author Mun William\n @version 311226\n
 comment1.params=pl app op
@@ -13,4 +13,7 @@ comment3.text=\n Get all pending applications for review\n \n @return list of pe
 comment4.params=applicationId
 comment4.target=Application getApplication(java.lang.String)
 comment4.text=\n Get a single application by Id\n \n @param application id to look up\n @return matching application object\n
-numComments=5
+comment5.params=studentId
+comment5.target=Placement getActivePlacementByStudentId(java.lang.String)
+comment5.text=\n Get Placement object by student Id\n \n @param  studentId  \n @return matching placement object \n
+numComments=6

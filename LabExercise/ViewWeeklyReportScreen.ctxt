@@ -1,0 +1,18 @@
+#BlueJ class context
+#Sat Jan 02 17:26:01 MYT 2027
+comment0.target=ViewWeeklyReportScreen
+comment0.text=\n Boundary Class- View available report screen\n @author Mun William\n @version 020127\n
+comment1.params=studentId pl wr
+comment1.target=ViewWeeklyReportScreen(java.lang.String, PlacementController, WeeklyReportController)
+comment2.params=row column
+comment2.target=boolean isCellEditable(int, int)
+comment3.params=g
+comment3.target=void paintComponent(java.awt.Graphics)
+comment4.target=void displayWeeks()
+comment5.params=weekNumber
+comment5.target=void openWeeklyReportDetails(int)
+comment6.params=e
+comment6.target=void windowClosed(java.awt.event.WindowEvent)
+comment7.params=reports weekNo
+comment7.target=WeeklyReport findReportForWeek(java.util.List, int)
+numComments=8

@@ -37,7 +37,7 @@ public class PlacementRepository
      * @param studentId Student to be found
      * @return List of matching Placement objects
      */
-    public List<Placement> findByStudentId(String studentId)
+    public List<Placement> findPlacementByStudentId(String studentId)
     {
         if (studentId == null || studentId.trim().isEmpty()) {
             throw new IllegalArgumentException("Student ID cannot be null or blank.");
@@ -58,6 +58,33 @@ public class PlacementRepository
         return Collections.unmodifiableList(matches);
     }
 
+    /**
+     * Find Placement object by studentId
+     *
+     * @param studentId Student to be found
+     * @return matching Placement object
+     */
+    public Placement findActivePlacementByStudentId(String studentId)
+    {
+        if (studentId == null || studentId.trim().isEmpty()) {
+            throw new IllegalArgumentException("Student ID cannot be null or blank.");
+        }
+
+        String cleanStudentId = studentId.trim();
+
+        for (Placement placement : placements) {
+            if (placement != null &&
+                placement.getStudentId() != null &&
+                cleanStudentId.equals(placement.getStudentId().trim()) && 
+                Placement.STATUS_ACTIVE.equals(placement.getStatus())) {
+
+                return placement;
+            }
+        }
+
+        return null;
+    }
+    
     /**
      * Find Placement object by its ID
      *

@@ -55,7 +55,7 @@ public class PlacementController
             throw new IllegalStateException("Opportunity is full: " + targetOppId);
         }
         
-        List<Placement> studentPlacements = placementRepo.findByStudentId(cleanStudentId);
+        List<Placement> studentPlacements = placementRepo.findPlacementByStudentId(cleanStudentId);
         for (Placement placement : studentPlacements) {
             if (placement != null && (Placement.STATUS_ACTIVE.equals(placement.getStatus()) || Placement.STATUS_WAITING.equals(placement.getStatus()))) {
                 throw new IllegalStateException("Student already has an active placement.");
@@ -99,5 +99,19 @@ public class PlacementController
             throw new IllegalArgumentException("Application not found: ");
         }
         return app;
+    }
+    
+    /**
+     * Get Placement object by student Id
+     * 
+     * @param  studentId  
+     * @return matching placement object 
+     */
+    public Placement getActivePlacementByStudentId(String studentId){
+        if(studentId == null || studentId.trim().isEmpty()){
+            throw new IllegalArgumentException("Invalid studentId.");
+        }
+        
+        return placementRepo.findActivePlacementByStudentId(studentId.trim()); 
     }
 }
