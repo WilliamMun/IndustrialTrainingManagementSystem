@@ -1,10 +1,34 @@
 #BlueJ class context
-#Thu Dec 31 15:22:06 MYT 2026
+#Sat Jan 02 01:47:08 MYT 2027
 comment0.target=WeeklyReport
-comment0.text=\n Write a description of class WeeklyReport here.\n\n @author (your name)\n @version (a version number or a date)\n
-comment1.target=WeeklyReport()
+comment0.text=\n Entity Class- WeeklyReport\n @author Mun William\n @version 020127\n
+comment1.params=reportId weekNo submittedBy placementId reportContent reviewStatus feedback
+comment1.target=WeeklyReport(java.lang.String, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)
 comment1.text=\n Constructor for objects of class WeeklyReport\n
-comment2.params=y
-comment2.target=int sampleMethod(int)
-comment2.text=\n An example of a method - replace this comment with your own\n\n @param  y  a sample parameter for a method\n @return    the sum of x and y\n
-numComments=3
+comment10.params=reviewStatus
+comment10.target=void setReviewStatus(java.lang.String)
+comment10.text=\n Setter method for reviewStatus\n
+comment11.target=java.lang.String getFeedback()
+comment11.text=\ \n Getter method for feedback\n
+comment12.params=feedback
+comment12.target=void setFeedback(java.lang.String)
+comment12.text=\n Setter method for feedback\n
+comment2.params=reportId weekNo submittedBy placementId reportContent
+comment2.target=WeeklyReport(java.lang.String, int, java.lang.String, java.lang.String, java.lang.String)
+comment2.text=\n Constructor for objects of class WeeklyReport\n
+comment3.target=java.lang.String getReportId()
+comment3.text=\n Getter method for reportId \n
+comment4.target=int getWeekNo()
+comment4.text=\n Getter method for weekNo\n
+comment5.target=java.lang.String getSubmittedBy()
+comment5.text=\n Getter method for submittedBy\n
+comment6.target=java.lang.String getPlacementId()
+comment6.text=\n Getter method for placementId\n
+comment7.target=java.lang.String getReportContent()
+comment7.text=\n Getter method for reportContent\n
+comment8.params=reportContent
+comment8.target=void setReportContent(java.lang.String)
+comment8.text=\n Setter method for reportContent\n
+comment9.target=java.lang.String getReviewStatus()
+comment9.text=\n Getter method for reviewStatus\n
+numComments=13

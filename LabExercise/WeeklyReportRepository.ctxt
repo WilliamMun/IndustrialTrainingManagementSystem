@@ -1,10 +1,36 @@
 #BlueJ class context
-#Thu Dec 31 15:22:06 MYT 2026
+#Sat Jan 02 01:47:08 MYT 2027
 comment0.target=WeeklyReportRepository
-comment0.text=\n Write a description of class WeeklyRepository here.\n\n @author (your name)\n @version (a version number or a date)\n
+comment0.text=\n Control Class- Stores the collections of WeeklyReport objects\n @author Mun William\n @version 020127\n
 comment1.target=WeeklyReportRepository()
-comment1.text=\n Constructor for objects of class WeeklyRepository\n
-comment2.params=y
-comment2.target=int sampleMethod(int)
-comment2.text=\n An example of a method - replace this comment with your own\n\n @param  y  a sample parameter for a method\n @return    the sum of x and y\n
-numComments=3
+comment1.text=\n Default Constructor for objects of class WeeklyReportRepository\n
+comment10.params=reportId
+comment10.target=WeeklyReport findByIdInternal(java.lang.String)
+comment10.text=\n Private helper function to find WeeklyReport by its ID inside the class\n\n @param reportId ID to be found\n @return The WeeklyReport object\n
+comment11.params=text
+comment11.target=boolean isAllAsciiDigits(java.lang.String)
+comment11.text=\n Private helper function to verify if all characters are ASCII digits\n\n @param text Text to be verified\n @return Boolean value true or false\n
+comment2.params=existing
+comment2.target=WeeklyReportRepository(java.util.List)
+comment2.text=\n Parameterized Constructor for objects of class WeeklyReportRepository\n
+comment3.params=batch
+comment3.target=void addBatchAtomically(java.util.List)
+comment3.text=\n Private helper function to add a new list of reports into current list\n\n @param batch A list of WeeklyReport objects\n
+comment4.params=studentId
+comment4.target=java.util.List findReportByStudentId(java.lang.String)
+comment4.text=\n Find WeeklyReport objects by studentId\n\n @param studentId Student to be found\n @return List of matching WeeklyReport objects\n
+comment5.params=placementId
+comment5.target=java.util.List findReportByPlacementId(java.lang.String)
+comment5.text=\n Find WeeklyReport objects by placementId\n\n @param placementId Placement to be found\n @return List of matching WeeklyReport objects\n
+comment6.params=reportId
+comment6.target=WeeklyReport findReportById(java.lang.String)
+comment6.text=\n Find WeeklyReport object by its ID\n\n @param reportId ID to be found\n @return WeeklyReport object\n
+comment7.params=rep
+comment7.target=void addNewWeeklyReport(WeeklyReport)
+comment7.text=\n Add a new WeeklyReport object into the list \n \n @param   rep  New weekly report object to be added into list \n
+comment8.target=java.lang.String generateNextReportId()
+comment8.text=\n Generate new reportId\n\n @return New ReportId\n
+comment9.params=report
+comment9.target=void validateWeeklyReport(WeeklyReport)
+comment9.text=\n Private helper function to validate the WeeklyReport object\n\n @param report  WeeklyReport instance to be validated\n
+numComments=12

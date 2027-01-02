@@ -1,10 +1,17 @@
 #BlueJ class context
-#Thu Dec 31 15:22:06 MYT 2026
+#Sat Jan 02 17:32:29 MYT 2027
 comment0.target=WeeklyReportController
-comment0.text=\n Write a description of class WeeklyReportController here.\n\n @author (your name)\n @version (a version number or a date)\n
-comment1.target=WeeklyReportController()
+comment0.text=\n Control Class - Coordinates action related to WeeklyReport \n @author Mun William\n @version 020127\n
+comment1.params=weeklyReportRepo placementRepo
+comment1.target=WeeklyReportController(WeeklyReportRepository, PlacementRepository)
 comment1.text=\n Constructor for objects of class WeeklyReportController\n
-comment2.params=y
-comment2.target=int sampleMethod(int)
-comment2.text=\n An example of a method - replace this comment with your own\n\n @param  y  a sample parameter for a method\n @return    the sum of x and y\n
-numComments=3
+comment2.params=placementId
+comment2.target=java.util.List getWeeklyReportsByPlacementId(java.lang.String)
+comment3.params=placementId weekNo
+comment3.target=WeeklyReport getReportByPlacementAndWeek(java.lang.String, int)
+comment3.text=\n Get a single weekly report for a specific placement and week number\n @param placementId Placement ID to look up\n @param weekNo Week number to match (must be greater than 0)\n @return Matching WeeklyReport object, or null if none exists\n @throws IllegalArgumentException if placementId is blank or weekNo is invalid\n
+comment4.params=weekNo submittedBy placementId reportContent
+comment4.target=void submitWeeklyReport(int, java.lang.String, java.lang.String, java.lang.String)
+comment5.params=reportId submittedBy newReportContent
+comment5.target=void editWeeklyReport(java.lang.String, java.lang.String, java.lang.String)
+numComments=6

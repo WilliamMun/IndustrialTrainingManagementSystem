@@ -145,6 +145,7 @@ public class Placement
     }
 
     public void setStartDate(LocalDate startDate) {
+        validateDateRange(startDate, this.endDate);
         this.startDate = startDate;
     }
 
@@ -153,6 +154,7 @@ public class Placement
     }
 
     public void setEndDate(LocalDate endDate) {
+        validateDateRange(this.startDate, endDate);
         this.endDate = endDate;
     }
 
@@ -175,4 +177,17 @@ public class Placement
     public void setEvaluationId(String evaluationId) {
         this.evaluationId = evaluationId;
     }
+    
+    private static void validateDateRange(LocalDate startDate, LocalDate endDate) {
+        if (startDate == null) {
+            throw new IllegalArgumentException("startDate cannot be null");
+        }
+        if (endDate == null) {
+            throw new IllegalArgumentException("endDate cannot be null");
+        }
+        if (endDate.isBefore(startDate)) {
+            throw new IllegalArgumentException("endDate cannot be before startDate");
+        }
+    }
+
 }
